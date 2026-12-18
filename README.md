@@ -1,46 +1,46 @@
-# 🐼 PandaMusic — Full Project Summary
+# 🐼 PandaMusic - Full Project Summary
 **Developer: Aayush Oza | October 2026**
 
 ---
 
-## 📱 FLUTTER APP — Files Done
+## 📱 FLUTTER APP - Files Done
 
 ### Core Constants
 | File | Purpose |
 |------|---------|
-| `lib/core/constants/app_colors.dart` | Color palette — #0A0A0A bg, #E24B4A accent, #1A1A1A surface |
-| `lib/core/constants/app_text_styles.dart` | All text styles — heading, body, caption, song title, tab label |
-| `lib/core/constants/app_spacing.dart` | Spacing/padding constants — xs, sm, md, lg, xl, xxl |
+| `lib/core/constants/app_colors.dart` | Color palette - #0A0A0A bg, #E24B4A accent, #1A1A1A surface |
+| `lib/core/constants/app_text_styles.dart` | All text styles - heading, body, caption, song title, tab label |
+| `lib/core/constants/app_spacing.dart` | Spacing/padding constants - xs, sm, md, lg, xl, xxl |
 | `lib/core/constants/api_constants.dart` | Base URL + all API endpoints |
 | `lib/core/constants/app_constants.dart` | DB name, prefs keys, notification IDs, player actions |
 
 ### Core Theme & Utils
 | File | Purpose |
 |------|---------|
-| `lib/core/theme/app_theme.dart` | Full dark ThemeData — AppBar, BottomNav, Card, Input, Button, Slider, Switch |
-| `lib/core/utils/responsive_helper.dart` | isMobile() / isWindows() — breakpoint 600px, sidebar width 220px |
+| `lib/core/theme/app_theme.dart` | Full dark ThemeData - AppBar, BottomNav, Card, Input, Button, Slider, Switch |
+| `lib/core/utils/responsive_helper.dart` | isMobile() / isWindows() - breakpoint 600px, sidebar width 220px |
 | `lib/core/utils/duration_utils.dart` | Format mm:ss, listening time, parse string to seconds |
 
 ### App Entry
 | File | Purpose |
 |------|---------|
-| `lib/main.dart` | Entry point — DB init, API init, orientation lock, status bar |
-| `lib/app.dart` | MultiProvider root — AuthProvider, PlayerProvider, PlaylistProvider, DownloadProvider. Platform split → MobileRoot / WindowsRoot |
+| `lib/main.dart` | Entry point - DB init, API init, orientation lock, status bar |
+| `lib/app.dart` | MultiProvider root - AuthProvider, PlayerProvider, PlaylistProvider, DownloadProvider. Platform split → MobileRoot / WindowsRoot |
 
 ### Data Layer
 | File | Purpose |
 |------|---------|
-| `lib/data/local/entities/song_model.dart` | Song model — id, playlistId, title, videoId, youtubeUrl, thumbnailUrl, thumbnailPath, localPath, durationMs, isCached, sortOrder, addedAt, cutRangesJson, pendingDownload |
-| `lib/data/local/entities/playlist_model.dart` | Playlist model — id, name, createdAt, iconPath, songCount, totalDurationMs |
-| `lib/data/local/dao/song_dao.dart` | All song DB queries — insert, update, delete, markCached, updateSortOrder, updateSongEdit, finalizeTrim, getPendingSongs, songExistsInPlaylist |
-| `lib/data/local/dao/playlist_dao.dart` | All playlist DB queries — CRUD + getAllPlaylistsWithStats() JOIN query |
-| `lib/data/local/app_database.dart` | SQLite setup — Android + Windows FFI, WAL mode, foreign keys, indexes |
+| `lib/data/local/entities/song_model.dart` | Song model - id, playlistId, title, videoId, youtubeUrl, thumbnailUrl, thumbnailPath, localPath, durationMs, isCached, sortOrder, addedAt, cutRangesJson, pendingDownload |
+| `lib/data/local/entities/playlist_model.dart` | Playlist model - id, name, createdAt, iconPath, songCount, totalDurationMs |
+| `lib/data/local/dao/song_dao.dart` | All song DB queries - insert, update, delete, markCached, updateSortOrder, updateSongEdit, finalizeTrim, getPendingSongs, songExistsInPlaylist |
+| `lib/data/local/dao/playlist_dao.dart` | All playlist DB queries - CRUD + getAllPlaylistsWithStats() JOIN query |
+| `lib/data/local/app_database.dart` | SQLite setup - Android + Windows FFI, WAL mode, foreign keys, indexes |
 
 ### Services
 | File | Purpose |
 |------|---------|
 | `lib/services/auth_service.dart` | OTP, JWT token, PIN, biometric, secure storage, first launch |
-| `lib/services/api_service.dart` | Dio HTTP client — interceptors, token attach, download, error handling |
+| `lib/services/api_service.dart` | Dio HTTP client - interceptors, token attach, download, error handling |
 
 ### Providers
 | File | Purpose |
@@ -51,24 +51,24 @@
 
 ---
 
-## 📱 FLUTTER APP — Files Remaining
+## 📱 FLUTTER APP - Files Remaining
 
 ### Services (Next Up)
 | File | Purpose |
 |------|---------|
-| `lib/services/download_service.dart` | Actual download — call backend /music/stream-url → Dio download with resume |
-| `lib/services/player_service.dart` | just_audio wrapper — queue, shuffle, loop, cut ranges, session save/restore |
+| `lib/services/download_service.dart` | Actual download - call backend /music/stream-url → Dio download with resume |
+| `lib/services/player_service.dart` | just_audio wrapper - queue, shuffle, loop, cut ranges, session save/restore |
 | `lib/services/notification_service.dart` | Firebase push + local notifications |
 | `lib/services/subscription_service.dart` | Subscription status, Razorpay payment, trial check |
-| `lib/services/sleep_schedule_service.dart` | Sleep timer — window check, session cap, cancel |
+| `lib/services/sleep_schedule_service.dart` | Sleep timer - window check, session cap, cancel |
 | `lib/services/cache_manager.dart` | Audio cache dir, storage management, clear old cache |
 
 ### Providers
 | File | Purpose |
 |------|---------|
-| `lib/providers/player_provider.dart` | Player state — now playing, queue, shuffle, loop, position, cut ranges |
+| `lib/providers/player_provider.dart` | Player state - now playing, queue, shuffle, loop, position, cut ranges |
 
-### UI — Auth Screens
+### UI - Auth Screens
 | File | Purpose |
 |------|---------|
 | `lib/ui/shared/splash_screen.dart` | Panda logo + loading animation |
@@ -79,35 +79,35 @@
 | `lib/ui/shared/auth/reset_password_screen.dart` | New password + confirm |
 | `lib/ui/shared/auth/pin_entry_screen.dart` | PIN lock screen |
 
-### UI — Mobile Shell
+### UI - Mobile Shell
 | File | Purpose |
 |------|---------|
-| `lib/ui/mobile/mobile_root.dart` | BottomNavigationBar — 3 tabs + mini player above nav |
+| `lib/ui/mobile/mobile_root.dart` | BottomNavigationBar - 3 tabs + mini player above nav |
 | `lib/ui/mobile/tabs/playlists_tab.dart` | Playlist grid + create button |
 | `lib/ui/mobile/tabs/games_tab.dart` | 5 games grid |
 | `lib/ui/mobile/tabs/profile_tab.dart` | Subscription, referral, stats, security, settings |
 
-### UI — Windows Shell
+### UI - Windows Shell
 | File | Purpose |
 |------|---------|
-| `lib/ui/windows/windows_root.dart` | Left sidebar shell — 3 tabs |
+| `lib/ui/windows/windows_root.dart` | Left sidebar shell - 3 tabs |
 | `lib/ui/windows/tabs/playlists_tab.dart` | Wider layout playlist grid |
 | `lib/ui/windows/tabs/games_tab.dart` | Windows games layout |
 | `lib/ui/windows/tabs/profile_tab.dart` | Windows profile layout |
 
-### UI — Shared Screens
+### UI - Shared Screens
 | File | Purpose |
 |------|---------|
 | `lib/ui/shared/mini_player.dart` | Red mini player bar above bottom nav |
-| `lib/ui/shared/song_tile.dart` | Song list item — thumbnail, title, duration, options |
+| `lib/ui/shared/song_tile.dart` | Song list item - thumbnail, title, duration, options |
 | `lib/ui/shared/playlist_card.dart` | Playlist grid/list card |
 | `lib/ui/shared/playlist_screen.dart` | Open playlist, song list, play, reorder, long press |
-| `lib/ui/shared/now_playing_screen.dart` | Full player — progress, controls, shuffle, loop, sleep, trim |
+| `lib/ui/shared/now_playing_screen.dart` | Full player - progress, controls, shuffle, loop, sleep, trim |
 | `lib/ui/shared/search_screen.dart` | YouTube search + 30sec preview + download |
 | `lib/ui/shared/edit_song_screen.dart` | Rename song, trim audio, change thumbnail |
 | `lib/ui/shared/add_song_screen.dart` | Search + add to playlist |
 
-### UI — Games (5 games)
+### UI - Games (5 games)
 | File | Purpose |
 |------|---------|
 | `lib/ui/shared/games/panda_2048.dart` | 2048 with panda tiles + leaderboard |
@@ -118,7 +118,7 @@
 
 ---
 
-## 🖥️ BACKEND SERVER — Files Done
+## 🖥️ BACKEND SERVER - Files Done
 
 ### Structure
 ```
@@ -137,9 +137,9 @@ D:\pandamusicserverv2\
 │   └── stats.py            → global stats, app config
 └── services/
     ├── auth_service.py     → hash password, JWT, validate email/phone/password, referral code
-    ├── otp_service.py      → Brevo email — verification + reset templates
+    ├── otp_service.py      → Brevo email - verification + reset templates
     ├── music_service.py    → yt-dlp search + stream URL + filter logic
-    └── push_service.py     → Firebase FCM — device, topic, subscribe
+    └── push_service.py     → Firebase FCM - device, topic, subscribe
 ```
 
 ---
@@ -160,7 +160,7 @@ D:\pandamusicserverv2\
 ### Music
 | Method | Route | Purpose |
 |--------|-------|---------|
-| GET | `/music/search?q=` | Search YouTube — filtered (no movies/TV shows) |
+| GET | `/music/search?q=` | Search YouTube - filtered (no movies/TV shows) |
 | GET | `/music/stream-url?video_id=` | Get audio URL for download |
 | GET | `/music/preview?video_id=` | Get audio URL for 30sec preview |
 | GET | `/ping` | Health check |
@@ -276,7 +276,7 @@ Reset password → https://pandamusicforpandas.netlify.app/reset?token=xxx
 
 ---
 
-## 🚀 NEXT STEPS — RECOMMENDED ORDER
+## 🚀 NEXT STEPS - RECOMMENDED ORDER
 
 ### Backend (Remaining)
 ```
@@ -286,7 +286,7 @@ Reset password → https://pandamusicforpandas.netlify.app/reset?token=xxx
 4. Test all API routes with Postman
 ```
 
-### Flutter (Remaining — in order)
+### Flutter (Remaining - in order)
 ```
 1.  download_service.dart        → Dio download + resume
 2.  player_service.dart          → just_audio + queue + cut ranges
@@ -331,14 +331,14 @@ Reset password → https://pandamusicforpandas.netlify.app/reset?token=xxx
 | Flutter Download + Playlist Provider | ✅ | 100% |
 | Flutter Player Service + Provider | ❌ | 0% |
 | Flutter Other Services | ❌ | 0% |
-| Flutter UI — Auth | ❌ | 0% |
-| Flutter UI — Mobile Shell | ❌ | 0% |
-| Flutter UI — Windows Shell | ❌ | 0% |
-| Flutter UI — Screens | ❌ | 0% |
+| Flutter UI - Auth | ❌ | 0% |
+| Flutter UI - Mobile Shell | ❌ | 0% |
+| Flutter UI - Windows Shell | ❌ | 0% |
+| Flutter UI - Screens | ❌ | 0% |
 | Flutter Games | ❌ | 0% |
-| Backend — All Files | ✅ | 100% |
-| Backend — Deploy to Render | ❌ | 0% |
-| Backend — Firebase Setup | ❌ | 0% |
+| Backend - All Files | ✅ | 100% |
+| Backend - Deploy to Render | ❌ | 0% |
+| Backend - Firebase Setup | ❌ | 0% |
 | **TOTAL** | | **~40%** |
 
 ---
