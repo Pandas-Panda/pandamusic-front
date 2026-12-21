@@ -24,7 +24,7 @@ nav{
 nav .wrap{display:flex; align-items:center; justify-content:space-between; height:68px;}
 .brand{font-family:var(--font-head); font-weight:800; font-size:20px; color:var(--text-primary); display:flex; align-items:center; gap:10px;}
 .logo-mark{width:30px; height:30px; border-radius:8px;}
-.foot-mark{width:18px; height:18px; border-radius:5px; vertical-align:-3px; margin-right:6px;}
+.foot-mark{width:22px; height:22px; border-radius:6px; vertical-align:-6px; margin-right:8px;}
 .navlinks{display:flex; gap:28px; font-size:14px; color:var(--text-secondary);}
 .navlinks a:hover{color:var(--accent);}
 .btn{
@@ -34,7 +34,9 @@ nav .wrap{display:flex; align-items:center; justify-content:space-between; heigh
 .btn:hover{filter:brightness(1.08);}
 .btn-ghost{
   background:transparent; border:1px solid var(--border); color:var(--text-primary); padding:11px 21px; border-radius:10px;
+  display:inline-flex; align-items:center; gap:8px; font-size:15px; cursor:pointer; font-family:inherit;
 }
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
 
 /* ───── Hero ───── */
 .hero{padding:88px 0 56px; text-align:center;}
@@ -89,7 +91,7 @@ section{padding:72px 0;}
 .frow-shot{flex:0 0 240px;}
 .frow-shot img{
   width:100%; display:block; border-radius:22px; border:1px solid var(--border);
-  box-shadow:0 24px 60px rgba(0,0,0,.55);
+  box-shadow:0 24px 60px rgba(0,0,0,.55); cursor:zoom-in;
 }
 .frow-text{flex:1;}
 .fnum{
@@ -103,7 +105,12 @@ section{padding:72px 0;}
   border:1px solid var(--border); padding:3px 9px; border-radius:100px;
 }
 
-/* ───── Carousel ───── */
+/* ───── Screens section head + fullscreen-open button ───── */
+.fs-open-btn{ margin-top:22px; }
+
+/* ───── Carousel ─────
+   Slides are sized so ONE screen reads clearly at a time on phones,
+   with a visible sliver of the next slide as an affordance to swipe. */
 .carousel-outer{position:relative; display:flex; align-items:center; gap:14px;}
 .carousel{
   flex:1; display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 4px 20px;
@@ -111,10 +118,11 @@ section{padding:72px 0;}
 }
 .carousel::-webkit-scrollbar{display:none;}
 .slide{
-  flex:0 0 200px; scroll-snap-align:start; display:flex; flex-direction:column; align-items:center; gap:10px;
+  flex:0 0 320px; scroll-snap-align:center; display:flex; flex-direction:column; align-items:center; gap:10px;
 }
 .slide img{
   width:100%; border-radius:20px; border:1px solid var(--border); box-shadow:0 18px 44px rgba(0,0,0,.5);
+  cursor:zoom-in;
 }
 .slide p{font-size:13px; color:var(--text-muted); font-weight:600;}
 .car-btn{
@@ -143,16 +151,72 @@ section{padding:72px 0;}
 .cta-band h2{font-size:30px; margin-bottom:12px;}
 .cta-band p{color:var(--text-muted); margin-bottom:28px;}
 
-footer{border-top:1px solid var(--border); padding:40px 0;}
-footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
-footer .flinks{display:flex; gap:20px; font-size:14px;}
-footer .fnote{font-size:13px; color:var(--text-muted);}
+/* ───── Footer ───── */
+footer{border-top:1px solid var(--border); padding:48px 0 36px;}
+footer .foot-top{
+  display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px;
+  padding-bottom:28px; margin-bottom:24px; border-bottom:1px solid var(--border);
+}
+footer .fnote{font-size:14px; color:var(--text-secondary); display:flex; align-items:center;}
+footer .fnote-sub{display:block; font-size:12.5px; color:var(--text-muted); margin-top:4px;}
+footer .foot-col-title{
+  font-family:var(--font-head); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--text-muted); margin-bottom:12px;
+}
+footer .foot-links{display:flex; flex-direction:column; gap:10px; font-size:14px;}
+footer .foot-links a{
+  color:var(--text-secondary); display:inline-flex; align-items:center; gap:8px;
+}
+footer .foot-links a:hover{color:var(--accent);}
+footer .foot-links svg{flex:0 0 auto; opacity:.85;}
+footer .foot-bottom{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  font-size:12.5px; color:var(--text-muted);
+}
+
+/* ───── Fullscreen screenshot viewer ───── */
+.fs-viewer{
+  position:fixed; inset:0; z-index:9999; background:#000;
+  display:none; align-items:center; justify-content:center;
+}
+.fs-viewer.open{display:flex;}
+.fs-stage{
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+.fs-stage img{
+  max-width:100%; max-height:100%; width:auto; height:100%; object-fit:contain;
+  -webkit-user-select:none; user-select:none; touch-action:pan-y;
+}
+.fs-back{
+  position:fixed; top:calc(env(safe-area-inset-top,0px) + 16px); left:16px; z-index:10001;
+  display:flex; align-items:center; gap:6px;
+  background:var(--accent); color:#1A0404; border:none; font-weight:700;
+  padding:0.6rem 1.1rem; border-radius:999px; font-size:0.95rem; font-family:inherit; cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.fs-back:hover{filter:brightness(1.08);}
+.fs-counter{
+  position:fixed; top:calc(env(safe-area-inset-top,0px) + 16px); right:16px; z-index:10001;
+  background:rgba(26,26,26,.85); border:1px solid var(--border); color:var(--text-primary);
+  padding:0.55rem 0.9rem; border-radius:999px; font-size:0.85rem; font-weight:600;
+}
+.fs-arrow{
+  position:fixed; top:50%; transform:translateY(-50%); z-index:10001;
+  background:var(--surface); border:1px solid var(--border); color:var(--text-primary);
+  width:48px; height:48px; border-radius:50%; font-size:1.7rem; line-height:1; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.fs-arrow:hover{background:var(--accent-tint); border-color:var(--accent); color:var(--accent);}
+.fs-prev{left:12px;}
+.fs-next{right:12px;}
 
 @media (max-width:1024px){
   .hero h1{font-size:46px;}
   .wrap{padding:0 24px;}
   .frow{gap:36px;}
   .frow-shot{flex:0 0 200px;}
+  .slide{flex:0 0 280px;}
 }
 @media (max-width:768px){
   .navlinks{display:none;}
@@ -165,14 +229,17 @@ footer .fnote{font-size:13px; color:var(--text-muted);}
   .frow.reverse{flex-direction:column;}
   .frow-text p{margin:0 auto;}
   .frow-shot{flex:0 0 220px; width:220px;}
+  .slide{flex:0 0 78vw;}
+  footer .foot-top{flex-direction:column; gap:28px;}
 }
 @media (max-width:480px){
   .wrap{padding:0 18px;}
   .hero h1{font-size:28px;}
   .hero-ctas{flex-direction:column; align-items:stretch;}
   .btn, .btn-ghost{justify-content:center;}
-  .slide{flex:0 0 150px;}
+  .slide{flex:0 0 84vw;}
   .car-btn{width:34px; height:34px; font-size:18px;}
   .frow-shot{flex:0 0 190px; width:190px;}
-  footer .wrap{flex-direction:column; align-items:flex-start;}
+  .fs-arrow{width:40px; height:40px; font-size:1.4rem;}
+  .fs-back{padding:0.5rem 0.9rem; font-size:0.85rem;}
 }
