@@ -1,7 +1,228 @@
 <!DOCTYPE html>
-<html>
-<head><title>PandaMusic</title></head>
-<body style="background:#0A0A0A;color:white;text-align:center;padding-top:100px">
-  <h2>🐼 PandaMusic for pandas</h2>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PandaMusic — Free Offline Music Player for Android</title>
+<meta name="description" content="PandaMusic is a free Android music app. Search any song in any language, download it once, and play it offline forever — with playlists, background playback, a built-in game, and no ads.">
+<meta name="keywords" content="PandaMusic, free music app, offline music player, Android music app, download songs offline, no ads music app, PandaUniverse, Aayush Oza">
+<meta name="author" content="Aayush Oza">
+<link rel="canonical" href="https://pandamusic.app/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0A0A0A">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="PandaMusic — Free Offline Music Player for Android">
+<meta property="og:description" content="Search any song, download it once, play it offline forever. Free, no ads, playlists built your way.">
+<meta property="og:image" content="assets/logo-512.png">
+<meta property="og:site_name" content="PandaMusic">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PandaMusic — Free Offline Music Player for Android">
+<meta name="twitter:description" content="Search any song, download it once, play it offline forever. Free, no ads, playlists built your way.">
+<meta name="twitter:image" content="assets/logo-512.png">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/logo-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "PandaMusic",
+  "operatingSystem": "ANDROID",
+  "applicationCategory": "MusicApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Aayush Oza" },
+  "description": "A free Android music app that downloads songs once for offline playback, with playlists, background play, and a built-in game."
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><img src="assets/logo.png" alt="PandaMusic" class="logo-mark">PandaMusic</div>
+    <div class="navlinks">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#download">Download</a>
+    </div>
+    <a href="pandamusic.apk" class="btn" download>Download APK</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-logo reveal">
+      <div class="logo-glow"></div>
+      <img src="assets/logo.png" alt="PandaMusic logo" class="hero-logo-img">
+      <div class="eq-bars"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <span class="tag reveal">100% Free · No Ads</span>
+    <h1 class="reveal">Press play once. Never wait for a buffer again.</h1>
+    <p class="reveal">PandaMusic pulls your songs down once, then they're yours — no connection needed, no interruptions, no catch.</p>
+    <div class="hero-ctas reveal">
+      <a href="#download" class="btn">Download for Android</a>
+      <a href="#features" class="btn-ghost">See what it does</a>
+    </div>
+  </div>
+</section>
+
+<div class="arc-divider reveal"><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0,0 Q100,50 200,0" /></svg></div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Why you'll actually keep this one</h2>
+      <p>Every feature below is the real screen, from the real app.</p>
+    </div>
+
+    <div class="frow reveal">
+      <div class="frow-shot"><img src="assets/screenshots/search.png" alt="PandaMusic search screen showing Gujarati song results" loading="lazy"></div>
+      <div class="frow-text">
+        <span class="fnum">01</span>
+        <h3>Search in any language</h3>
+        <p>Hindi, Gujarati, English, anything — search it, tap it, and it starts downloading straight into your playlist.</p>
+      </div>
+    </div>
+
+    <div class="frow reverse reveal">
+      <div class="frow-shot"><img src="assets/screenshots/playlists-home.png" alt="PandaMusic playlists home screen" loading="lazy"></div>
+      <div class="frow-text">
+        <span class="fnum">02</span>
+        <h3>A library that stays yours</h3>
+        <p>Custom cover art, custom names, reordered however you like — playlists organized your way, not an algorithm's.</p>
+      </div>
+    </div>
+
+    <div class="frow reveal">
+      <div class="frow-shot"><img src="assets/screenshots/now-playing.png" alt="PandaMusic now playing screen with player controls" loading="lazy"></div>
+      <div class="frow-text">
+        <span class="fnum">03</span>
+        <h3>A full, proper player</h3>
+        <p>Shuffle, repeat, background playback — no ad breaks, no pop-ups, just your music, on and on.</p>
+      </div>
+    </div>
+
+    <div class="frow reverse reveal">
+      <div class="frow-shot"><img src="assets/screenshots/song-menu.png" alt="PandaMusic song options menu: move, copy, queue" loading="lazy"></div>
+      <div class="frow-text">
+        <span class="fnum">04</span>
+        <h3>Nothing downloaded twice</h3>
+        <p>Copy a song into five playlists and it still only takes up space once on your phone.</p>
+      </div>
+    </div>
+
+    <div class="frow reveal">
+      <div class="frow-shot"><img src="assets/screenshots/panda-2048.png" alt="Panda 2048 mini-game inside PandaMusic" loading="lazy"></div>
+      <div class="frow-text">
+        <span class="fnum">05</span>
+        <h3>Something for the quiet moments</h3>
+        <p>Panda 2048, built right in, with a monthly leaderboard — and your music never stops while you play.</p>
+      </div>
+    </div>
+
+    <div class="frow reverse reveal">
+      <div class="frow-shot"><img src="assets/screenshots/profile-stats.png" alt="PandaMusic profile stats screen" loading="lazy"></div>
+      <div class="frow-text">
+        <span class="fnum">06</span>
+        <h3>See what you're actually into</h3>
+        <p>Your real weekly listening time, your real top songs — your own data, not a guess.</p>
+      </div>
+    </div>
+
+    <div class="frow reveal">
+      <div class="frow-shot"><img src="assets/screenshots/notification.png" alt="PandaMusic playback notification with controls" loading="lazy"></div>
+      <div class="frow-text">
+        <span class="fnum">07</span>
+        <h3>Controls wherever you are</h3>
+        <p>Lock screen, notification shade, anywhere — play, pause, and skip without even opening the app.</p>
+      </div>
+    </div>
+
+    <div class="frow reverse reveal">
+      <div class="frow-shot"><img src="assets/screenshots/profile-security.png" alt="PandaMusic security settings with app PIN" loading="lazy"></div>
+      <div class="frow-text">
+        <span class="fnum">08</span>
+        <h3>Yours, and only yours</h3>
+        <p>Lock the app with a PIN or your fingerprint — nobody else gets to touch your playlists.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="arc-divider flip reveal"><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0,0 Q100,50 200,0" /></svg></div>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Take a look inside</h2>
+      <p>Screens from the actual app — swipe through.</p>
+    </div>
+    <div class="carousel-outer reveal">
+      <button class="car-btn prev" id="carPrev" aria-label="Previous screen">‹</button>
+      <div class="carousel" id="carousel">
+        <div class="slide"><img src="assets/screenshots/splash.png" alt="PandaMusic splash screen"><p>Splash</p></div>
+        <div class="slide"><img src="assets/screenshots/playlists-home.png" alt="Playlists home screen"><p>Playlists</p></div>
+        <div class="slide"><img src="assets/screenshots/playlist-detail.png" alt="Playlist detail screen"><p>Playlist Detail</p></div>
+        <div class="slide"><img src="assets/screenshots/playlist-menu.png" alt="Playlist options menu"><p>Playlist Options</p></div>
+        <div class="slide"><img src="assets/screenshots/search.png" alt="Search screen"><p>Search Songs</p></div>
+        <div class="slide"><img src="assets/screenshots/song-menu.png" alt="Song options menu"><p>Song Options</p></div>
+        <div class="slide"><img src="assets/screenshots/now-playing.png" alt="Now playing screen"><p>Now Playing</p></div>
+        <div class="slide"><img src="assets/screenshots/notification.png" alt="Playback notification"><p>Playback Notification</p></div>
+        <div class="slide"><img src="assets/screenshots/games-tab.png" alt="Games tab"><p>Games</p></div>
+        <div class="slide"><img src="assets/screenshots/panda-2048.png" alt="Panda 2048 gameplay"><p>Panda 2048</p></div>
+        <div class="slide"><img src="assets/screenshots/profile-stats.png" alt="Profile stats"><p>Your Stats</p></div>
+        <div class="slide"><img src="assets/screenshots/profile-security.png" alt="Security settings"><p>Security</p></div>
+        <div class="slide"><img src="assets/screenshots/profile-madeby.png" alt="About the developer"><p>Made By</p></div>
+      </div>
+      <button class="car-btn next" id="carNext" aria-label="Next screen">›</button>
+    </div>
+    <div class="car-dots" id="carDots"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>How it works</h2>
+    </div>
+    <div class="flow reveal">
+      <div class="step">Search a song</div><span class="arrow">→</span>
+      <div class="step">It downloads once</div><span class="arrow">→</span>
+      <div class="step">Add it to a playlist</div><span class="arrow">→</span>
+      <div class="step">Play it offline, anytime</div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Get PandaMusic</h2>
+      <p>Free Android app · APK install · no account required to try it</p>
+      <a href="pandamusic.apk" class="btn" download>Download APK</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fnote"><img src="assets/logo.png" alt="" class="foot-mark">PandaMusic — part of PandaUniverse</div>
+    <div class="flinks">
+      <a href="https://pandauniverse.netlify.app/">PandaUniverse</a>
+      <a href="https://aayushoza.netlify.app/">Built by Aayush Oza</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
