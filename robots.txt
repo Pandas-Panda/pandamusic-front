@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /verify
+Disallow: /verify.html
+
+Sitemap: https://pandamusicforpandas.netlify.app/sitemap.xml
