@@ -24,7 +24,6 @@ nav{
 nav .wrap{display:flex; align-items:center; justify-content:space-between; height:68px;}
 .brand{font-family:var(--font-head); font-weight:800; font-size:20px; color:var(--text-primary); display:flex; align-items:center; gap:10px;}
 .logo-mark{width:30px; height:30px; border-radius:8px;}
-.foot-mark{width:22px; height:22px; border-radius:6px; vertical-align:-6px; margin-right:8px;}
 .navlinks{display:flex; gap:28px; font-size:14px; color:var(--text-secondary);}
 .navlinks a:hover{color:var(--accent);}
 .btn{
@@ -109,19 +108,25 @@ section{padding:72px 0;}
 .fs-open-btn{ margin-top:22px; }
 
 /* ───── Carousel ─────
-   Slides are sized so ONE screen reads clearly at a time on phones,
-   with a visible sliver of the next slide as an affordance to swipe. */
+   Every slide is a fixed phone-shaped box (9:19.5 ratio, like a 720x1536
+   screenshot). object-fit:contain means the screenshot always sits
+   perfectly inside that box - never overflows, never gets cut off -
+   whatever the real image's exact pixel size is. Only the box WIDTH
+   changes per breakpoint; the height follows automatically from the
+   aspect-ratio, so a slide never grows taller than the screen allows. */
 .carousel-outer{position:relative; display:flex; align-items:center; gap:14px;}
 .carousel{
-  flex:1; display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 4px 20px;
-  -webkit-overflow-scrolling:touch; scroll-behavior:smooth;
+  flex:1; display:flex; align-items:flex-start; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding:8px 4px 20px; -webkit-overflow-scrolling:touch; scroll-behavior:smooth;
 }
 .carousel::-webkit-scrollbar{display:none;}
 .slide{
-  flex:0 0 320px; scroll-snap-align:center; display:flex; flex-direction:column; align-items:center; gap:10px;
+  flex:0 0 auto; width:220px; max-width:46vw; scroll-snap-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
 }
 .slide img{
-  width:100%; border-radius:20px; border:1px solid var(--border); box-shadow:0 18px 44px rgba(0,0,0,.5);
+  width:100%; aspect-ratio:720/1536; object-fit:contain; background:var(--surface);
+  border-radius:20px; border:1px solid var(--border); box-shadow:0 18px 44px rgba(0,0,0,.5);
   cursor:zoom-in;
 }
 .slide p{font-size:13px; color:var(--text-muted); font-weight:600;}
@@ -151,28 +156,69 @@ section{padding:72px 0;}
 .cta-band h2{font-size:30px; margin-bottom:12px;}
 .cta-band p{color:var(--text-muted); margin-bottom:28px;}
 
-/* ───── Footer ───── */
-footer{border-top:1px solid var(--border); padding:48px 0 36px;}
-footer .foot-top{
-  display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px;
-  padding-bottom:28px; margin-bottom:24px; border-bottom:1px solid var(--border);
+/* ───── Trust note (privacy + "this is normal" reassurance) ───── */
+.trust-note{
+  display:flex; align-items:flex-start; gap:14px; max-width:680px; margin:28px auto 0;
+  background:var(--accent-tint); border:1px solid rgba(255,90,89,.3); border-radius:14px; padding:18px 20px;
 }
-footer .fnote{font-size:14px; color:var(--text-secondary); display:flex; align-items:center;}
-footer .fnote-sub{display:block; font-size:12.5px; color:var(--text-muted); margin-top:4px;}
-footer .foot-col-title{
-  font-family:var(--font-head); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--text-muted); margin-bottom:12px;
+.trust-note svg{flex:0 0 auto; color:var(--accent); margin-top:2px;}
+.trust-note p{font-size:14px; line-height:1.6; color:var(--text-secondary); text-align:left;}
+
+/* ───── Install / update steps ───── */
+.steps-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:860px; margin:20px auto 0;
 }
-footer .foot-links{display:flex; flex-direction:column; gap:10px; font-size:14px;}
+.step-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px 22px; text-align:left;
+}
+.step-card summary{
+  display:flex; align-items:center; gap:12px; cursor:pointer; list-style:none; font-family:var(--font-head);
+  color:var(--text-primary); font-size:16px; font-weight:700;
+}
+.step-card summary::-webkit-details-marker{display:none;}
+.step-card summary::after{
+  content:"+"; margin-left:auto; color:var(--text-muted); font-size:20px; font-weight:400;
+}
+.step-card[open] summary::after{content:"−";}
+.step-icon{
+  flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--accent-tint); color:var(--accent);
+  font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;
+}
+.step-card ol{margin:16px 0 0 20px; padding:0; color:var(--text-secondary); font-size:14.5px; line-height:1.7;}
+.step-card ol li{margin-bottom:6px;}
+.step-card ol li strong{color:var(--text-primary);}
+.step-foot{margin-top:14px; font-size:13px; color:var(--text-muted); line-height:1.6;}
+
+@media (max-width:768px){
+  .steps-grid{grid-template-columns:1fr;}
+}
+
+/* ───── Footer ─────
+   Just three links (PandaUniverse, Aayush Oza, Instagram) centered in
+   one row, a thin divider, then a single "Made by Aayush Oza" line. */
+footer{border-top:1px solid var(--border); padding:44px 0 32px; text-align:center;}
+footer .foot-links{
+  display:flex; justify-content:center; align-items:center; gap:28px; flex-wrap:wrap;
+  font-size:14px; padding-bottom:22px; margin-bottom:18px; border-bottom:1px solid var(--border);
+}
 footer .foot-links a{
-  color:var(--text-secondary); display:inline-flex; align-items:center; gap:8px;
+  color:var(--text-secondary); display:inline-flex; align-items:center; gap:10px; font-weight:600;
+  transition:color .2s;
 }
 footer .foot-links a:hover{color:var(--accent);}
-footer .foot-links svg{flex:0 0 auto; opacity:.85;}
-footer .foot-bottom{
-  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
-  font-size:12.5px; color:var(--text-muted);
+footer .icon-badge{
+  flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+  background:var(--accent-tint); border:1px solid rgba(255,90,89,.35);
+  color:var(--accent); display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 0 rgba(255,90,89,0); transition:box-shadow .25s, background .25s, border-color .25s, transform .2s;
 }
+footer .foot-links a:hover .icon-badge{
+  background:var(--accent); color:#1A0404; border-color:var(--accent);
+  box-shadow:0 0 18px rgba(255,90,89,.65), 0 0 2px rgba(255,90,89,.8);
+  transform:translateY(-2px);
+}
+footer .icon-badge svg{display:block;}
+footer .foot-bottom{font-size:12.5px; color:var(--text-muted);}
 
 /* ───── Fullscreen screenshot viewer ───── */
 .fs-viewer{
@@ -216,7 +262,7 @@ footer .foot-bottom{
   .wrap{padding:0 24px;}
   .frow{gap:36px;}
   .frow-shot{flex:0 0 200px;}
-  .slide{flex:0 0 280px;}
+  .slide{width:190px;}
 }
 @media (max-width:768px){
   .navlinks{display:none;}
@@ -229,17 +275,19 @@ footer .foot-bottom{
   .frow.reverse{flex-direction:column;}
   .frow-text p{margin:0 auto;}
   .frow-shot{flex:0 0 220px; width:220px;}
-  .slide{flex:0 0 78vw;}
-  footer .foot-top{flex-direction:column; gap:28px;}
+  .slide{width:min(60vw, 230px);}
+  footer .foot-links{gap:20px;}
 }
 @media (max-width:480px){
   .wrap{padding:0 18px;}
   .hero h1{font-size:28px;}
   .hero-ctas{flex-direction:column; align-items:stretch;}
   .btn, .btn-ghost{justify-content:center;}
-  .slide{flex:0 0 84vw;}
+  .slide{width:min(62vw, 200px);}
   .car-btn{width:34px; height:34px; font-size:18px;}
   .frow-shot{flex:0 0 190px; width:190px;}
   .fs-arrow{width:40px; height:40px; font-size:1.4rem;}
   .fs-back{padding:0.5rem 0.9rem; font-size:0.85rem;}
+  footer .foot-links{gap:16px; font-size:13px;}
+  footer .icon-badge{width:30px; height:30px;}
 }
