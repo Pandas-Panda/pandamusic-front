@@ -166,7 +166,7 @@ section{padding:72px 0;}
 
 /* ───── Install / update steps ───── */
 .steps-grid{
-  display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:860px; margin:20px auto 0;
+  display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:20px; max-width:860px; margin:20px auto 0;
 }
 .step-card{
   background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px 22px; text-align:left;
